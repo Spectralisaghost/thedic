@@ -24,6 +24,26 @@
 	height: 30px;
 	text-align: center; 
 }
+
+#search {
+  padding: 8px;
+  margin-bottom: 10px;
+  width: 50%;
+}
+
+summary {
+  cursor: pointer;
+  font-size: 18px;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  border: 1px sold black;
+  border-collapse: collapse;
+}
+
+details {
+  margin-bottom: 15px;
+}
+
 </style>
 </head>
 <body>
@@ -31,7 +51,13 @@
 
 <h1> The Dic </h1>
 
-<table border="1">
+<input type="text" id="search" placeholder="Search words...">
+
+<details>
+
+<summary><b>Pronouns</b></summary>
+
+<table border="1" id="dictionary">
   <tr>
     <th>Word</th>
     <th>Meaning</th>
@@ -76,6 +102,16 @@
     <td><a href="Words/hie.html">hie</a></td>
     <td>they</td>
   </tr>
+  </table>
+  </details>
+  
+  <details>
+  <summary><b>Nouns</b></summary>
+  <table border="1" id="dictionary">
+  <tr>
+    <th>Word</th>
+    <th>Meaning</th>
+  </tr>
   
    <tr>
     <td><a href="Words/mad.html">mad</a></td>
@@ -83,5 +119,52 @@
   </tr>
 
 </table>
+</details>
 </div>
+
+<script>
+const searchInput = document.getElementById("search");
+const details = document.querySelectorAll("details");
+
+searchInput.addEventListener("input", function() {
+  const filter = searchInput.value.toLowerCase();
+
+  details.forEach(detail => {
+    const rows = detail.querySelectorAll("tr");
+    let hasMatch = false;
+
+    rows.forEach((row, index) => {
+      // Always show header row (index 0)
+      if (index === 0) {
+        row.style.display = "";
+        return;
+      }
+
+      const text = row.textContent.toLowerCase();
+
+      if (text.includes(filter)) {
+        row.style.display = "";
+        hasMatch = true;
+      } else {
+        row.style.display = "none";
+      }
+    });
+
+    if (filter === "") {
+      // Reset everything
+      detail.style.display = "";
+      detail.open = false;
+
+      rows.forEach(row => row.style.display = "");
+    } else {
+      if (hasMatch) {
+        detail.style.display = "";
+        detail.open = true;
+      } else {
+        detail.style.display = "none";
+      }
+    }
+  });
+});
+</script>
 </body>
